@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+  <body style="font-family: sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; color: #4c4f69;">
+    <h2 style="margin-bottom: 8px;">You've been invited!</h2>
+    <p>
+      <strong><%= @invited_by.name %></strong> has invited you to join the project
+      <strong><%= @project.name %></strong> on Trullo.
+    </p>
+    <p style="margin: 24px 0;">
+      <a href="<%= @accept_url %>"
+         style="background: #8839ef; color: #eff1f5; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">
+        Accept Invitation
+      </a>
+    </p>
+    <p style="font-size: 0.85em; color: #9ca0b0;">
+      If you didn't expect this invitation, you can ignore this email.
+    </p>
+    <p style="font-size: 0.75em; color: #9ca0b0;">
+      Or copy this link: <%= @accept_url %>
+    </p>
+  </body>
+</html>

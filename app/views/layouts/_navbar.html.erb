@@ -1,0 +1,45 @@
+<nav class="bg-latte-surface0 dark:bg-macchiato-surface0 border-b border-latte-overlay0 dark:border-macchiato-overlay0">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-6">
+      <%= link_to root_path, class: "flex items-center gap-2 text-xl font-bold text-latte-mauve dark:text-macchiato-mauve" do %>
+        <%= icon "kanban", class: "w-5 h-5" %>
+        Trullo
+      <% end %>
+      <% if user_signed_in? %>
+        <%= link_to projects_path, class: "flex items-center gap-1.5 text-sm font-medium hover:text-latte-mauve dark:hover:text-macchiato-mauve transition-colors" do %>
+          <%= icon "layout-dashboard", class: "w-4 h-4" %>
+          My Projects
+        <% end %>
+      <% end %>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <%# Dark/Light theme toggle %>
+      <button data-action="theme#toggle"
+              class="p-2 rounded-lg hover:bg-latte-overlay0 dark:hover:bg-macchiato-overlay0 transition-colors"
+              aria-label="Toggle theme">
+        <span class="dark:hidden"><%= icon "moon", class: "w-4 h-4" %></span>
+        <span class="hidden dark:inline"><%= icon "sun", class: "w-4 h-4" %></span>
+      </button>
+
+      <% if user_signed_in? %>
+        <div class="flex items-center gap-3">
+          <%= user_avatar_tag current_user %>
+          <span class="text-sm font-medium hidden sm:block"><%= current_user.name %></span>
+          <%= button_to logout_path, method: :delete,
+                class: "flex items-center gap-1.5 text-sm text-latte-red dark:text-macchiato-red hover:opacity-80 transition-opacity bg-transparent border-0 cursor-pointer" do %>
+            <%= icon "log-out", class: "w-4 h-4" %>
+            Sign out
+          <% end %>
+        </div>
+      <% else %>
+        <%= button_to "/auth/google_oauth2",
+              class: "btn-primary flex items-center gap-2",
+              data: { turbo: false } do %>
+          <%= icon "log-in", class: "w-4 h-4" %>
+          Sign in with Google
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</nav>

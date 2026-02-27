@@ -1,0 +1,6 @@
+<%= turbo_stream.append "comments" do %>
+  <%= render "comments/comment", comment: @comment, project: @project, task: @task %>
+<% end %>
+<%= turbo_stream.replace "new_comment" do %>
+  <%= render "comments/form", project: @project, task: @task, comment: Comment.new %>
+<% end %>

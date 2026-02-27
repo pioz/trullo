@@ -1,0 +1,18 @@
+# Pioz Ruby styling for Rails
+inherit_gem:
+  rubocop_rails_pioz: rubocop.yml
+
+plugins:
+  - rubocop-erb
+
+# Overwrite or add rules to create your own house style
+#
+# # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
+# Layout/SpaceInsideArrayLiteralBrackets:
+#   Enabled: false
+
+Naming/PredicateMethod:
+  Enabled: false
+
+Rails/I18nLocaleTexts:
+  Enabled: false

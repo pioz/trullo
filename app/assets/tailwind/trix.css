@@ -1,0 +1,222 @@
+/* ── Trix editor — Catppuccin theme ──
+ *
+ * Trix uses `trix-toolbar .trix-button` (specificity: tag+class) so we must
+ * match that specificity here. We also use !important for bg/color overrides
+ * that Trix sets inline or via its bundled stylesheet.
+ *
+ * Icons are SVG background-images (not CSS masks), so we colour them with
+ * CSS filter. Light mode: darken to subtext. Dark mode: invert to near-white.
+ * ─────────────────────────────────────── */
+
+/* ── Toolbar ── */
+trix-toolbar {
+  background-color: var(--color-latte-mantle) !important;
+  border: 1px solid var(--color-latte-surface1) !important;
+  border-bottom: 1px solid var(--color-latte-surface1) !important;
+  border-radius: 0.5rem 0.5rem 0 0;
+  padding: 0.375rem 0.5rem;
+}
+
+.dark trix-toolbar {
+  background-color: var(--color-macchiato-mantle) !important;
+  border-color: var(--color-macchiato-surface1) !important;
+}
+
+/* ── Button groups ── */
+trix-toolbar .trix-button-group {
+  background: transparent !important;
+  border: 1px solid var(--color-latte-surface1) !important;
+  border-radius: 0.375rem;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+.dark trix-toolbar .trix-button-group {
+  border-color: var(--color-macchiato-surface1) !important;
+}
+
+/* ── Buttons ── */
+trix-toolbar .trix-button {
+  background: transparent !important;
+  color: var(--color-latte-subtext1) !important;
+  border-bottom: none !important;
+  transition: background-color 0.12s, opacity 0.12s;
+}
+
+.dark trix-toolbar .trix-button {
+  color: var(--color-macchiato-subtext1) !important;
+}
+
+trix-toolbar .trix-button:not(:disabled):hover {
+  background-color: var(--color-latte-surface0) !important;
+  color: var(--color-latte-text) !important;
+}
+
+.dark trix-toolbar .trix-button:not(:disabled):hover {
+  background-color: var(--color-macchiato-surface0) !important;
+  color: var(--color-macchiato-text) !important;
+}
+
+trix-toolbar .trix-button.trix-active {
+  background-color: var(--color-latte-mauve) !important;
+  color: #fff !important;
+}
+
+.dark trix-toolbar .trix-button.trix-active {
+  background-color: var(--color-macchiato-mauve) !important;
+  color: var(--color-macchiato-base) !important;
+}
+
+trix-toolbar .trix-button:disabled {
+  opacity: 0.3 !important;
+}
+
+/* ── Button icons (SVG background-image → tinted via CSS filter) ── */
+
+/* Light: darken black SVGs to match subtext colour */
+trix-toolbar .trix-button--icon::before {
+  filter: brightness(0) opacity(0.55) !important;
+}
+
+trix-toolbar .trix-button--icon:not(:disabled):hover::before {
+  filter: brightness(0) opacity(0.85) !important;
+}
+
+/* Active: make icon white so it shows on the mauve bg */
+trix-toolbar .trix-button--icon.trix-active::before {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* Dark: invert black SVGs to near-white */
+.dark trix-toolbar .trix-button--icon::before {
+  filter: brightness(0) invert(1) opacity(0.6) !important;
+}
+
+.dark trix-toolbar .trix-button--icon:not(:disabled):hover::before {
+  filter: brightness(0) invert(1) opacity(0.9) !important;
+}
+
+.dark trix-toolbar .trix-button--icon.trix-active::before {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* ── Editor area ── */
+trix-editor {
+  background-color: var(--color-latte-base) !important;
+  color: var(--color-latte-text) !important;
+  border: 1px solid var(--color-latte-surface1) !important;
+  border-top: none !important;
+  border-radius: 0 0 0.5rem 0.5rem;
+  padding: 0.625rem 0.75rem;
+  min-height: 8rem;
+  outline: none;
+  transition: box-shadow 0.15s, border-color 0.15s;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.dark trix-editor {
+  background-color: var(--color-macchiato-base) !important;
+  color: var(--color-macchiato-text) !important;
+  border-color: var(--color-macchiato-surface1) !important;
+}
+
+trix-editor:focus {
+  border-color: var(--color-latte-mauve) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-latte-mauve) 30%, transparent);
+}
+
+.dark trix-editor:focus {
+  border-color: var(--color-macchiato-mauve) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-macchiato-mauve) 30%, transparent);
+}
+
+/* Placeholder */
+trix-editor.is-empty::before {
+  color: var(--color-latte-overlay0);
+}
+
+.dark trix-editor.is-empty::before {
+  color: var(--color-macchiato-overlay0);
+}
+
+/* ── Rich-text typography (editor + read-only .trix-content) ── */
+trix-editor blockquote,
+.trix-content blockquote {
+  border-left: 3px solid var(--color-latte-mauve);
+  padding-left: 0.75rem;
+  color: var(--color-latte-subtext0);
+  margin: 0.5rem 0;
+}
+
+.dark trix-editor blockquote,
+.dark .trix-content blockquote {
+  border-left-color: var(--color-macchiato-mauve);
+  color: var(--color-macchiato-subtext0);
+}
+
+trix-editor pre,
+.trix-content pre {
+  background-color: var(--color-latte-surface0);
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.875rem;
+  overflow-x: auto;
+}
+
+.dark trix-editor pre,
+.dark .trix-content pre {
+  background-color: var(--color-macchiato-surface0);
+}
+
+trix-editor a,
+.trix-content a {
+  color: var(--color-latte-mauve);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  font-weight: 500;
+}
+
+trix-editor a:hover,
+.trix-content a:hover {
+  color: var(--color-latte-pink);
+}
+
+.dark trix-editor a,
+.dark .trix-content a {
+  color: var(--color-macchiato-mauve);
+}
+
+.dark trix-editor a:hover,
+.dark .trix-content a:hover {
+  color: var(--color-macchiato-pink);
+}
+
+/* ── Read-only .trix-content ── */
+.trix-content {
+  color: var(--color-latte-text);
+  line-height: 1.6;
+}
+
+.dark .trix-content {
+  color: var(--color-macchiato-text);
+}
+
+/* ── Attachment upload progress bar ── */
+.attachment__progress {
+  background-color: var(--color-latte-surface1);
+}
+
+.attachment__progress-value {
+  background-color: var(--color-latte-mauve);
+}
+
+.dark .attachment__progress {
+  background-color: var(--color-macchiato-surface1);
+}
+
+.dark .attachment__progress-value {
+  background-color: var(--color-macchiato-mauve);
+}

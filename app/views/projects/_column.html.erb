@@ -1,0 +1,41 @@
+<% column_icon = { "todo" => "circle", "in_progress" => "clock", "done" => "check-circle" }
+   column_color = { "todo" => "text-latte-subtext1 dark:text-macchiato-subtext1",
+                    "in_progress" => "text-latte-yellow dark:text-macchiato-yellow",
+                    "done" => "text-latte-green dark:text-macchiato-green" } %>
+
+<div id="column-<%= status %>" class="flex flex-col bg-latte-mantle dark:bg-macchiato-mantle p-4">
+  <%# Column header %>
+  <div class="flex items-center justify-between mb-3 pb-3 border-b border-latte-surface1 dark:border-macchiato-surface1">
+    <div class="flex items-center gap-2">
+      <%= icon column_icon[status], class: "w-4 h-4 #{column_color[status]}" %>
+      <h2 class="font-semibold text-sm uppercase tracking-wide text-latte-subtext1 dark:text-macchiato-subtext1">
+        <%= status.humanize %>
+      </h2>
+    </div>
+    <span class="text-xs bg-latte-surface0 dark:bg-macchiato-surface0 text-latte-subtext0 dark:text-macchiato-subtext0 px-2 py-0.5 rounded-full font-medium"
+          data-filter-target="count"
+          data-column="<%= status %>">
+      <%= tasks.count %>
+    </span>
+  </div>
+
+  <%# Task list (sortable) %>
+  <div class="space-y-2 min-h-20 flex-1"
+       data-kanban-target="column"
+       data-status="<%= status %>">
+    <% tasks.each do |task| %>
+      <%= render "tasks/task_card", task: task, project: project %>
+    <% end %>
+  </div>
+
+  <%# Add task button (only on todo column) %>
+  <% if status == "todo" && policy(Task.new(project: project)).create? %>
+    <div class="mt-3 pt-2 border-t border-latte-surface1 dark:border-macchiato-surface1">
+      <%= link_to new_project_task_path(project),
+            class: "flex items-center gap-2 text-sm text-latte-subtext0 dark:text-macchiato-subtext0 hover:text-latte-mauve dark:hover:text-macchiato-mauve transition-colors px-2 py-2 w-full rounded-lg hover:bg-latte-surface0 dark:hover:bg-macchiato-surface0" do %>
+        <%= icon "plus", class: "w-4 h-4" %>
+        Add task
+      <% end %>
+    </div>
+  <% end %>
+</div>

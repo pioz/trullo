@@ -1,0 +1,50 @@
+<% content_for :title, "My Projects — Trullo" %>
+
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold">My Projects</h1>
+  <%= link_to new_project_path, class: "btn-primary flex items-center gap-2" do %>
+    <%= icon "plus", class: "w-4 h-4" %>
+    New Project
+  <% end %>
+</div>
+
+<% if @projects.empty? %>
+  <div class="text-center py-20 text-latte-subtext0 dark:text-macchiato-subtext0">
+    <%= icon "folder-open", class: "w-12 h-12 mx-auto mb-4 opacity-40" %>
+    <p class="text-lg mb-4">You don't have any projects yet.</p>
+    <%= link_to new_project_path, class: "btn-primary inline-flex items-center gap-2" do %>
+      <%= icon "plus", class: "w-4 h-4" %>
+      Create your first project
+    <% end %>
+  </div>
+<% else %>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <% @projects.each do |project| %>
+      <%= link_to project_path(project), class: "block bg-latte-surface0 dark:bg-macchiato-surface0 rounded-xl p-5 hover:ring-2 hover:ring-latte-mauve dark:hover:ring-macchiato-mauve transition-all group" do %>
+        <div class="flex items-start justify-between mb-2">
+          <h2 class="font-semibold text-lg leading-tight"><%= project.name %></h2>
+          <%= icon "arrow-right", class: "w-4 h-4 mt-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 text-latte-mauve dark:text-macchiato-mauve" %>
+        </div>
+        <% if project.description.present? %>
+          <p class="text-sm text-latte-subtext0 dark:text-macchiato-subtext0 line-clamp-2 mb-3"><%= project.description %></p>
+        <% end %>
+        <div class="flex items-center gap-3 text-xs text-latte-subtext1 dark:text-macchiato-subtext1">
+          <span class="flex items-center gap-1">
+            <%= icon "users", class: "w-3.5 h-3.5" %>
+            <%= project.members.count %>
+          </span>
+          <span class="flex items-center gap-1">
+            <%= icon "check-square", class: "w-3.5 h-3.5" %>
+            <%= project.tasks.count %>
+          </span>
+          <% if project.owner == current_user %>
+            <span class="ml-auto flex items-center gap-1 text-latte-mauve dark:text-macchiato-mauve font-medium">
+              <%= icon "crown", class: "w-3.5 h-3.5" %>
+              Owner
+            </span>
+          <% end %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

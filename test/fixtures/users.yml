@@ -1,0 +1,35 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# == Schema Information
+#
+# Table name: users
+#
+#  id         :integer          not null, primary key
+#  api_token  :string
+#  avatar_url :string
+#  email      :string           not null
+#  name       :string           not null
+#  provider   :string           not null
+#  uid        :string           not null
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#
+# Indexes
+#
+#  index_users_on_api_token         (api_token) UNIQUE
+#  index_users_on_email             (email) UNIQUE
+#  index_users_on_provider_and_uid  (provider,uid) UNIQUE
+#
+alice:
+  provider: google_oauth2
+  uid: "111111111"
+  email: alice@example.com
+  name: Alice Smith
+  avatar_url: https://example.com/alice.jpg
+
+bob:
+  provider: google_oauth2
+  uid: "222222222"
+  email: bob@example.com
+  name: Bob Jones
+  avatar_url: https://example.com/bob.jpg

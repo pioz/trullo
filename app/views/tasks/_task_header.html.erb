@@ -1,0 +1,32 @@
+<div id="task-<%= task.id %>-header" class="flex items-start justify-between gap-4 mb-4">
+  <div class="flex items-center gap-3 min-w-0">
+    <%= render "status_badge", status: task.status %>
+    <h1 class="text-xl font-bold leading-tight"><%= task.title %></h1>
+  </div>
+  <div class="flex items-center gap-2 shrink-0">
+    <% if policy(task).update? %>
+      <%= link_to edit_project_task_path(project, task), class: "btn-secondary flex items-center gap-1.5 text-sm" do %>
+        <%= icon "pencil", class: "w-4 h-4" %>
+        Edit
+      <% end %>
+      <%= button_to project_task_path(project, task), method: :delete,
+            data: { turbo_confirm: "Are you sure you want to delete this task?" },
+            class: "btn-danger flex items-center gap-1.5 text-sm" do %>
+        <%= icon "trash-2", class: "w-4 h-4" %>
+        Delete
+      <% end %>
+    <% end %>
+    <% if policy(task).advance? && !task.done? %>
+      <%= button_to advance_project_task_path(project, task), method: :patch,
+            class: "btn-primary flex items-center gap-1.5 text-sm" do %>
+        <% if task.todo? %>
+          <%= icon "play", class: "w-4 h-4" %>
+          Start Task
+        <% else %>
+          <%= icon "check", class: "w-4 h-4" %>
+          End Task
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html data-controller="theme">
+  <head>
+    <title><%= content_for(:title) || "Trullo" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Trullo">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-latte-base dark:bg-macchiato-base text-latte-text dark:text-macchiato-text min-h-screen">
+    <%= render "layouts/navbar" %>
+
+    <% if notice %>
+      <div class="max-w-7xl mx-auto px-4 pt-4">
+        <div class="flex items-center gap-2 bg-latte-green/15 dark:bg-macchiato-green/15 text-latte-green dark:text-macchiato-green border border-latte-green/30 dark:border-macchiato-green/30 px-4 py-3 rounded-lg text-sm" role="alert">
+          <%= icon "check-circle", class: "w-4 h-4" %>
+          <%= notice %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if alert %>
+      <div class="max-w-7xl mx-auto px-4 pt-4">
+        <div class="flex items-center gap-2 bg-latte-red/15 dark:bg-macchiato-red/15 text-latte-red dark:text-macchiato-red border border-latte-red/30 dark:border-macchiato-red/30 px-4 py-3 rounded-lg text-sm" role="alert">
+          <%= icon "circle-alert", class: "w-4 h-4" %>
+          <%= alert %>
+        </div>
+      </div>
+    <% end %>
+
+    <main class="max-w-7xl mx-auto px-4 py-6">
+      <%= yield %>
+    </main>
+  </body>
+</html>

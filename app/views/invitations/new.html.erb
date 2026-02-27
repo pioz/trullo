@@ -1,0 +1,61 @@
+<% content_for :title, "Invite to #{@project.name} — Trullo" %>
+
+<div class="max-w-lg mx-auto">
+  <div class="flex items-center gap-1.5 text-sm text-latte-subtext0 dark:text-macchiato-subtext0 mb-6">
+    <%= link_to @project.name, @project, class: "hover:text-latte-mauve dark:hover:text-macchiato-mauve transition-colors" %>
+    <%= icon "chevron-right", class: "w-3.5 h-3.5" %>
+    <span>Invite Member</span>
+  </div>
+
+  <h1 class="flex items-center gap-2 text-2xl font-bold mb-6">
+    <%= icon "user-plus", class: "w-6 h-6 text-latte-mauve dark:text-macchiato-mauve" %>
+    Invite to <%= @project.name %>
+  </h1>
+
+  <%= form_with model: [@project, @invitation], class: "space-y-4" do |f| %>
+    <% if @invitation.errors.any? %>
+      <div class="flex gap-2 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-100 px-4 py-3 rounded-lg text-sm">
+        <%= icon "circle-alert", class: "w-4 h-4 shrink-0 mt-0.5" %>
+        <ul class="list-disc list-inside">
+          <% @invitation.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= f.label :email, "Email address", class: "label" %>
+      <%= f.email_field :email, class: "input", placeholder: "colleague@example.com", autofocus: true %>
+    </div>
+
+    <%= f.submit "Send Invitation", class: "btn-primary flex items-center gap-2" %>
+  <% end %>
+
+  <%# Pending invitations %>
+  <% pending = @project.invitations.where(accepted_at: nil) %>
+  <% if pending.any? %>
+    <div class="mt-10">
+      <h2 class="flex items-center gap-2 font-semibold text-lg mb-3">
+        <%= icon "mail", class: "w-5 h-5 text-latte-yellow dark:text-macchiato-yellow" %>
+        Pending Invitations
+      </h2>
+      <div class="space-y-2">
+        <% pending.each do |inv| %>
+          <div class="flex items-center justify-between bg-latte-surface0 dark:bg-macchiato-surface0 rounded-lg px-4 py-3">
+            <span class="flex items-center gap-2 text-sm">
+              <%= icon "at-sign", class: "w-4 h-4 text-latte-subtext0 dark:text-macchiato-subtext0" %>
+              <%= inv.email %>
+            </span>
+            <%= button_to project_invitation_path(@project, inv), method: :delete,
+                  data: { turbo_confirm: "Cancel this invitation?" },
+                  class: "flex items-center gap-1 text-xs text-latte-red dark:text-macchiato-red hover:opacity-80 transition-opacity bg-transparent border-0 cursor-pointer" do %>
+              <%= icon "x", class: "w-3.5 h-3.5" %>
+              Cancel
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

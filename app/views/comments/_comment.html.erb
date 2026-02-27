@@ -1,0 +1,41 @@
+<div id="comment-<%= comment.id %>" class="bg-latte-surface0 dark:bg-macchiato-surface0 rounded-xl p-4 mb-3">
+  <div class="flex items-start justify-between mb-3">
+    <div class="flex items-center gap-2">
+      <%= user_avatar_tag comment.user, size_class: "w-7 h-7" %>
+      <span class="font-medium text-sm"><%= comment.user.name %></span>
+      <span class="flex items-center gap-1 text-xs text-latte-subtext1 dark:text-macchiato-subtext1">
+        <%= icon "clock", class: "w-3 h-3" %>
+        <%= comment.created_at.strftime("%b %d, %Y at %H:%M") %>
+      </span>
+    </div>
+    <% if policy(comment).destroy? %>
+      <%= button_to project_task_comment_path(project, task, comment), method: :delete,
+            data: { turbo_confirm: "Delete this comment?", turbo_stream: true },
+            class: "flex items-center gap-1 text-xs text-latte-red dark:text-macchiato-red hover:opacity-80 transition-opacity bg-transparent border-0 cursor-pointer" do %>
+        <%= icon "trash-2", class: "w-3.5 h-3.5" %>
+        Delete
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="prose dark:prose-invert max-w-none text-sm">
+    <%= comment.body %>
+  </div>
+
+  <%# Attachments %>
+  <% if comment.attachments.attached? %>
+    <div class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2">
+      <% comment.attachments.each do |attachment| %>
+        <% if attachment.image? %>
+          <%= image_tag attachment, class: "rounded-lg object-cover w-full h-24" %>
+        <% else %>
+          <a href="<%= rails_blob_path(attachment, disposition: "attachment") %>"
+             class="flex items-center gap-2 p-2 bg-latte-surface1 dark:bg-macchiato-surface1 rounded text-xs hover:ring-1 hover:ring-latte-mauve dark:hover:ring-macchiato-mauve">
+            <%= icon "paperclip", class: "w-3.5 h-3.5 shrink-0" %>
+            <span class="truncate"><%= attachment.filename %></span>
+          </a>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

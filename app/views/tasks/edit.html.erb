@@ -1,0 +1,16 @@
+<% content_for :title, "Edit Task — Trullo" %>
+
+<div class="max-w-2xl mx-auto">
+  <div class="flex items-center gap-1.5 text-sm text-latte-subtext0 dark:text-macchiato-subtext0 mb-6">
+    <%= link_to @project.name, @project, class: "hover:text-latte-mauve dark:hover:text-macchiato-mauve transition-colors" %>
+    <%= icon "chevron-right", class: "w-3.5 h-3.5" %>
+    <%= link_to @task.title, project_task_path(@project, @task), class: "hover:text-latte-mauve dark:hover:text-macchiato-mauve transition-colors truncate max-w-xs" %>
+    <%= icon "chevron-right", class: "w-3.5 h-3.5" %>
+    <span>Edit</span>
+  </div>
+  <h1 class="flex items-center gap-2 text-2xl font-bold mb-6">
+    <%= icon "pencil", class: "w-6 h-6 text-latte-mauve dark:text-macchiato-mauve" %>
+    Edit Task
+  </h1>
+  <%= render "form", project: @project, task: @task %>
+</div>

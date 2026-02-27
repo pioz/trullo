@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "trullo": {
+      "type": "stdio",
+      "command": "/Users/pioz/.local/share/mise/installs/ruby/4.0.0/bin/ruby",
+      "args": [
+        "/Users/pioz/Code/trullo/mcp/server.rb"
+      ],
+      "env": {
+        "TRULLO_API_TOKEN": "MvMyZEOcg_vNv9AUcnI0pZQSzDxuGDidLv1PWBAhTyM"
+      }
+    }
+  }
+}

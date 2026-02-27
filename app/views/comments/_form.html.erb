@@ -1,0 +1,20 @@
+<%= form_with model: [project, task, comment], class: "space-y-3",
+                data: { controller: "reset", action: "keydown->reset#submitOnShiftEnter turbo:submit-end->reset#reset" } do |f| %>
+  <% if comment.errors.any? %>
+    <div class="flex gap-2 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-100 px-4 py-3 rounded-lg text-sm">
+      <%= icon "circle-alert", class: "w-4 h-4 shrink-0 mt-0.5" %>
+      <ul class="list-disc list-inside">
+        <% comment.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :body, "Add a comment", class: "label" %>
+    <%= f.rich_text_area :body, class: "trix-content" %>
+  </div>
+
+  <%= f.submit "Post Comment", class: "btn-primary flex items-center gap-2" %>
+<% end %>

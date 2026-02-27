@@ -1,0 +1,40 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# == Schema Information
+#
+# Table name: tasks
+#
+#  id            :integer          not null, primary key
+#  labels        :json
+#  position      :integer          default(0), not null
+#  status        :integer          default("todo"), not null
+#  title         :string           not null
+#  created_at    :datetime         not null
+#  updated_at    :datetime         not null
+#  created_by_id :integer          not null
+#  project_id    :integer          not null
+#
+# Indexes
+#
+#  index_tasks_on_created_by_id          (created_by_id)
+#  index_tasks_on_project_id             (project_id)
+#  index_tasks_on_project_id_and_status  (project_id,status)
+#
+# Foreign Keys
+#
+#  created_by_id  (created_by_id => users.id)
+#  project_id     (project_id => projects.id)
+#
+task_one:
+  title: First Task
+  status: 0
+  position: 0
+  project: alpha
+  created_by: alice
+
+task_two:
+  title: Second Task
+  status: 1
+  position: 0
+  project: alpha
+  created_by: alice

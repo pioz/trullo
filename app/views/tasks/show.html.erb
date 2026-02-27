@@ -1,0 +1,98 @@
+<% content_for :title, "#{@task.title} — Trullo" %>
+
+<% content_for :head do %>
+  <meta name="turbo-refresh-method" content="morph">
+  <meta name="turbo-refresh-scroll" content="preserve">
+<% end %>
+
+<%= turbo_stream_from @task %>
+
+<div class="max-w-3xl mx-auto">
+  <%# Breadcrumb %>
+  <div class="flex items-center gap-1.5 text-sm text-latte-subtext0 dark:text-macchiato-subtext0 mb-6">
+    <%= link_to @project.name, @project, class: "hover:text-latte-mauve dark:hover:text-macchiato-mauve transition-colors" %>
+    <%= icon "chevron-right", class: "w-3.5 h-3.5" %>
+    <span class="truncate max-w-xs"><%= @task.title %></span>
+  </div>
+
+  <div class="bg-latte-surface0 dark:bg-macchiato-surface0 rounded-xl p-6 mb-6">
+    <%= render "task_header", task: @task, project: @project %>
+
+    <% if @task.labels.any? %>
+      <div class="flex flex-wrap gap-1.5 mb-3">
+        <% @task.labels.each do |label| %>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium <%= TasksHelper::LABEL_COLORS[label] %>">
+            <%= label %>
+          </span>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="flex items-center gap-4 text-xs text-latte-subtext1 dark:text-macchiato-subtext1 mb-4">
+      <span class="flex items-center gap-1">
+        <%= icon "user", class: "w-3.5 h-3.5" %>
+        <strong><%= @task.created_by.name %></strong>
+      </span>
+      <span class="flex items-center gap-1">
+        <%= icon "calendar", class: "w-3.5 h-3.5" %>
+        <%= @task.created_at.strftime("%B %d, %Y") %>
+      </span>
+      <% if @task.updated_at.to_i != @task.created_at.to_i %>
+        <span class="flex items-center gap-1">
+          <%= icon "pencil", class: "w-3.5 h-3.5" %>
+          Updated <%= @task.updated_at.strftime("%B %d, %Y") %>
+        </span>
+      <% end %>
+      <% if @task.assignee %>
+        <span class="flex items-center gap-1.5 ml-auto">
+          <%= icon "user-check", class: "w-3.5 h-3.5" %>
+          Assigned to
+          <%= user_avatar_tag @task.assignee, size_class: "w-5 h-5" %>
+          <strong><%= @task.assignee.name %></strong>
+        </span>
+      <% end %>
+    </div>
+
+    <% if @task.description.present? %>
+      <div class="prose dark:prose-invert max-w-none">
+        <%= @task.description %>
+      </div>
+    <% else %>
+      <p class="text-latte-subtext0 dark:text-macchiato-subtext0 italic text-sm">No description.</p>
+    <% end %>
+
+    <%# Attachments %>
+    <% if @task.attachments.attached? %>
+      <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <% @task.attachments.each do |attachment| %>
+          <% if attachment.image? %>
+            <%= image_tag attachment, class: "rounded-lg object-cover w-full h-32" %>
+          <% else %>
+            <a href="<%= rails_blob_path(attachment, disposition: "attachment") %>"
+               class="flex items-center gap-2 p-3 bg-latte-surface1 dark:bg-macchiato-surface1 rounded-lg text-sm hover:ring-2 hover:ring-latte-mauve dark:hover:ring-macchiato-mauve">
+              <%= icon "paperclip", class: "w-4 h-4 shrink-0" %>
+              <span class="truncate"><%= attachment.filename %></span>
+            </a>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <%# Comments %>
+  <div id="comments" data-controller="highlight">
+    <h2 class="flex items-center gap-2 font-semibold text-lg mb-4">
+      <%= icon "message-square", class: "w-5 h-5 text-latte-mauve dark:text-macchiato-mauve" %>
+      Comments (<%= @task.comments.count %>)
+    </h2>
+
+    <% @task.comments.each do |comment| %>
+      <%= render "comments/comment", comment: comment, project: @project, task: @task %>
+    <% end %>
+  </div>
+
+  <%# New comment form %>
+  <div id="new_comment" class="mt-6" data-turbo-permanent>
+    <%= render "comments/form", project: @project, task: @task, comment: @comment %>
+  </div>
+</div>

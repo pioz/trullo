@@ -1,0 +1,52 @@
+<%= form_with model: [project, task], class: "space-y-4",
+                data: { controller: "reset", action: "keydown->reset#submitOnShiftEnter" } do |f| %>
+  <% if task.errors.any? %>
+    <div class="flex gap-2 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-100 px-4 py-3 rounded-lg text-sm">
+      <%= icon "circle-alert", class: "w-4 h-4 shrink-0 mt-0.5" %>
+      <ul class="list-disc list-inside">
+        <% task.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :title, class: "label" %>
+    <%= f.text_field :title, class: "input", placeholder: "Task title", autofocus: true %>
+  </div>
+
+  <div>
+    <%= f.label :description, class: "label" %>
+    <%= f.rich_text_area :description, class: "trix-content" %>
+  </div>
+
+  <div>
+    <%= f.label :assignee_id, "Assignee", class: "label" %>
+    <%= f.select :assignee_id,
+          project.members.map { |m| [m.name, m.id] },
+          { include_blank: "Unassigned" },
+          class: "input" %>
+  </div>
+
+  <div>
+    <p class="label">Labels</p>
+    <%# Hidden field ensures labels:[] is sent even when nothing is checked %>
+    <input type="hidden" name="task[labels][]" value="">
+    <div class="flex flex-wrap gap-2 mt-1">
+      <% Task::LABELS.each do |label| %>
+        <label class="cursor-pointer select-none">
+          <%= check_box_tag "task[labels][]", label, Array(task.labels).include?(label),
+                id: "task_label_#{label}", class: "sr-only peer" %>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium
+                        ring-1 ring-inset ring-current opacity-40 peer-checked:opacity-100
+                        transition-opacity <%= TasksHelper::LABEL_COLORS[label] %>">
+            <%= label %>
+          </span>
+        </label>
+      <% end %>
+    </div>
+  </div>
+
+  <%= f.submit class: "btn-primary flex items-center gap-2" %>
+<% end %>

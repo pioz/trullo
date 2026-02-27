@@ -1,0 +1,38 @@
+<div id="task-<%= task.id %>"
+     class="task-card bg-latte-surface0 dark:bg-macchiato-surface0 rounded-lg p-3 hover:ring-2 hover:ring-latte-mauve dark:hover:ring-macchiato-mauve transition-all"
+     data-task-id="<%= task.id %>"
+     data-task-status="<%= task.status %>"
+     data-filter-target="card"
+     data-labels="<%= task.labels.to_json %>"
+     data-assignee-id="<%= task.assignee_id %>">
+  <%= link_to project_task_path(project, task), class: "block" do %>
+    <p class="font-medium text-sm leading-snug mb-2"><%= task.title %></p>
+    <% if task.labels.any? %>
+      <div class="flex flex-wrap gap-1 mb-2">
+        <% task.labels.each do |label| %>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium <%= TasksHelper::LABEL_COLORS[label] %>">
+            <%= label %>
+          </span>
+        <% end %>
+      </div>
+    <% end %>
+    <div class="flex items-center gap-2 flex-wrap">
+      <%= render "tasks/status_badge", status: task.status %>
+      <span class="flex items-center gap-1 text-xs text-latte-subtext1 dark:text-macchiato-subtext1 ml-auto">
+        <%= icon "calendar", class: "w-3 h-3" %>
+        <%= task.created_at.strftime("%b %d") %>
+      </span>
+      <% if task.assignee %>
+        <span title="Assigned to <%= task.assignee.name %>">
+          <%= user_avatar_tag task.assignee, size_class: "w-5 h-5" %>
+        </span>
+      <% end %>
+    </div>
+    <% if task.comments.any? %>
+      <div class="mt-2 flex items-center gap-1 text-xs text-latte-subtext0 dark:text-macchiato-subtext0">
+        <%= icon "message-square", class: "w-3 h-3" %>
+        <%= pluralize(task.comments.count, "comment") %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

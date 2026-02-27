@@ -1,0 +1,63 @@
+<% content_for :title, "Trullo — Task Manager" %>
+
+<div class="min-h-[80vh] flex flex-col items-center justify-center px-4 py-12">
+
+  <%# Hero — mascot + text side by side %>
+  <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16 max-w-4xl w-full mb-20">
+
+    <%# Mascot %>
+    <div class="relative shrink-0 flex items-center justify-center">
+      <%# Soft glow behind the image %>
+      <div class="absolute w-72 h-72 rounded-full
+                  bg-latte-lavender/30 dark:bg-macchiato-mauve/100
+                  blur-3xl"></div>
+
+        <%= image_tag "mascot.png",
+              class: "mascot w-72 h-72 object-contain",
+              alt: "Trullo mascot" %>
+    </div>
+
+    <%# Hero text %>
+    <div class="text-center md:text-left">
+      <div class="flex items-center gap-3 mb-4 justify-center md:justify-start">
+        <%= icon "kanban", class: "w-10 h-10 text-latte-mauve dark:text-macchiato-mauve" %>
+        <h1 class="text-5xl font-bold text-latte-mauve dark:text-macchiato-mauve">Trullo</h1>
+      </div>
+      <p class="text-lg text-latte-subtext0 dark:text-macchiato-subtext0 mb-8 max-w-md leading-relaxed">
+        A simple, beautiful task manager for your team. Create projects,
+        manage tasks on a Kanban board, and collaborate with your teammates.
+      </p>
+      <%= button_to "/auth/google_oauth2",
+            class: "btn-primary text-base px-6 py-3 inline-flex items-center gap-2",
+            data: { turbo: false } do %>
+        <%= icon "log-in", class: "w-5 h-5" %>
+        Sign in with Google
+      <% end %>
+    </div>
+  </div>
+
+  <%# Feature cards %>
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl w-full">
+    <div class="bg-latte-surface0 dark:bg-macchiato-surface0 rounded-xl p-5 text-left">
+      <%= icon "layout-dashboard", class: "w-7 h-7 text-latte-mauve dark:text-macchiato-mauve mb-3" %>
+      <h3 class="font-semibold mb-1">Kanban Board</h3>
+      <p class="text-sm text-latte-subtext0 dark:text-macchiato-subtext0">
+        Visualize your workflow with Todo, In Progress, and Done columns.
+      </p>
+    </div>
+    <div class="bg-latte-surface0 dark:bg-macchiato-surface0 rounded-xl p-5 text-left">
+      <%= icon "users", class: "w-7 h-7 text-latte-blue dark:text-macchiato-blue mb-3" %>
+      <h3 class="font-semibold mb-1">Team Collaboration</h3>
+      <p class="text-sm text-latte-subtext0 dark:text-macchiato-subtext0">
+        Invite teammates by email and work together on shared projects.
+      </p>
+    </div>
+    <div class="bg-latte-surface0 dark:bg-macchiato-surface0 rounded-xl p-5 text-left">
+      <%= icon "file-text", class: "w-7 h-7 text-latte-teal dark:text-macchiato-teal mb-3" %>
+      <h3 class="font-semibold mb-1">Rich Comments</h3>
+      <p class="text-sm text-latte-subtext0 dark:text-macchiato-subtext0">
+        Add formatted comments and attach images or files to tasks.
+      </p>
+    </div>
+  </div>
+</div>

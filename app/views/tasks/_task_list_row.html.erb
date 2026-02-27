@@ -1,0 +1,43 @@
+<div id="task-list-<%= task.id %>"
+     class="flex items-center gap-3 px-4 py-3 hover:bg-latte-surface1 dark:hover:bg-macchiato-surface1
+            transition-colors border-b border-latte-surface1 dark:border-macchiato-surface1 last:border-0"
+     data-filter-target="card"
+     data-labels="<%= task.labels.to_json %>"
+     data-assignee-id="<%= task.assignee_id %>"
+     data-task-status="<%= task.status %>">
+  <%= render "tasks/status_badge", status: task.status %>
+
+  <%= link_to project_task_path(project, task), class: "flex-1 min-w-0 flex items-center gap-2 group" do %>
+    <span class="font-medium text-sm group-hover:text-latte-mauve dark:group-hover:text-macchiato-mauve transition-colors truncate">
+      <%= task.title %>
+    </span>
+    <% if task.labels.any? %>
+      <div class="flex items-center gap-1 shrink-0">
+        <% task.labels.each do |label| %>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium <%= TasksHelper::LABEL_COLORS[label] %>">
+            <%= label %>
+          </span>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+
+  <div class="flex items-center gap-3 shrink-0 text-xs text-latte-subtext1 dark:text-macchiato-subtext1">
+    <% if task.comments.any? %>
+      <span class="flex items-center gap-1">
+        <%= icon "message-square", class: "w-3.5 h-3.5" %>
+        <%= task.comments.count %>
+      </span>
+    <% end %>
+    <span class="flex items-center gap-1">
+      <%= icon "calendar", class: "w-3.5 h-3.5" %>
+      <%= task.created_at.strftime("%b %d") %>
+    </span>
+    <% if task.assignee %>
+      <span class="flex items-center gap-1.5" title="<%= task.assignee.name %>">
+        <%= user_avatar_tag task.assignee, size_class: "w-6 h-6" %>
+        <span><%= task.assignee.name %></span>
+      </span>
+    <% end %>
+  </div>
+</div>

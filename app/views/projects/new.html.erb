@@ -1,0 +1,9 @@
+<% content_for :title, "New Project — Trullo" %>
+
+<div class="max-w-lg mx-auto">
+  <h1 class="flex items-center gap-2 text-2xl font-bold mb-6">
+    <%= icon "folder-plus", class: "w-6 h-6 text-latte-mauve dark:text-macchiato-mauve" %>
+    New Project
+  </h1>
+  <%= render "form", project: @project %>
+</div>

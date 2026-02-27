@@ -1,0 +1,14 @@
+<div class="mt-8">
+  <h2 class="font-semibold text-lg mb-3">Members (<%= project.members.count %>)</h2>
+  <div class="space-y-2">
+    <% project.members.each do |member| %>
+      <div class="flex items-center gap-3 bg-latte-surface0 dark:bg-macchiato-surface0 rounded-lg px-4 py-2">
+        <%= user_avatar_tag member, size_class: "w-7 h-7" %>
+        <span class="text-sm font-medium"><%= member.name %></span>
+        <% if member == project.owner %>
+          <span class="ml-auto text-xs text-latte-mauve dark:text-macchiato-mauve font-medium">Owner</span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

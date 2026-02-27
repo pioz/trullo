@@ -1,0 +1,29 @@
+/* ── Kanban board drag & drop ── */
+
+/* Grab cursor on task cards and all their children */
+.task-card,
+.task-card * {
+  cursor: grab !important;
+}
+
+/* Grabbing cursor during active drag (class toggled via JS on body) */
+body.is-dragging,
+body.is-dragging * {
+  cursor: grabbing !important;
+}
+
+/* Ghost image passed to setDragImage: rotated and shadowed */
+.task-dragging {
+  transform: rotate(1.5deg);
+  box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.35);
+  opacity: 0.95;
+}
+
+/* Placeholder left behind in the column while dragging */
+.task-ghost {
+  opacity: 0.15;
+  pointer-events: none;
+  box-shadow: none;
+  outline: none;
+  border-radius: 0.5rem;
+}

@@ -1,0 +1,71 @@
+/* ── Landing mascot ──
+ * Light mode: multiply blend makes the white PNG background disappear into
+ * the page background (white × latte-base ≈ latte-base).
+ * Dark mode: normal blend so the mascot sits on its surface0 card.
+ * ─────────────────────────────────── */
+.mascot {
+  mix-blend-mode: multiply;
+}
+
+/* ── New-comment highlight animation ── */
+
+@keyframes comment-highlight {
+  0%   { box-shadow: 0 0 0 2px var(--highlight-color); }
+  60%  { box-shadow: 0 0 0 2px var(--highlight-color); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.comment-highlight {
+  --highlight-color: var(--color-latte-mauve);
+  animation: comment-highlight 1.4s ease-out;
+}
+
+@variant dark {
+  .comment-highlight {
+    --highlight-color: var(--color-macchiato-mauve);
+  }
+}
+
+/* ── Native <dialog> backdrop ── */
+
+dialog {
+  margin: auto;
+}
+
+dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.4);
+  backdrop-filter: blur(2px);
+}
+
+/* ── Reusable component classes ── */
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium text-sm
+           bg-latte-mauve text-white hover:opacity-90 active:opacity-80 transition-opacity
+           dark:bg-macchiato-mauve dark:text-macchiato-base cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium text-sm
+           bg-latte-surface0 text-latte-text hover:bg-latte-surface1 transition-colors
+           dark:bg-macchiato-surface0 dark:text-macchiato-text dark:hover:bg-macchiato-surface1 cursor-pointer;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium text-sm
+           bg-latte-red text-white hover:opacity-90 active:opacity-80 transition-opacity
+           dark:bg-macchiato-red dark:text-macchiato-base cursor-pointer;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 rounded-lg border border-latte-surface1 bg-latte-base text-latte-text
+           focus:outline-none focus:ring-2 focus:ring-latte-mauve placeholder:text-latte-overlay0
+           dark:border-macchiato-surface1 dark:bg-macchiato-base dark:text-macchiato-text
+           dark:focus:ring-macchiato-mauve dark:placeholder:text-macchiato-overlay0;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-latte-subtext1 dark:text-macchiato-subtext1 mb-1;
+  }
+}
